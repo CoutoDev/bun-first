@@ -11,7 +11,19 @@ const server = Bun.serve({
       return new Response("About Page");
     }
 
+    if (url.pathname === '/feed') {
+      throw new Error('Could not fetch the feed');
+    }
+
     return new Response("Not Found", { status: 404 });
+  },
+  error (error) {
+    return new Response(`<pre>${error}</pre> \n ${error.stack}`, {
+      status: 500,
+      headers: {
+        "Content-Type": "text/html"
+      }
+    });
   }
 });
 
