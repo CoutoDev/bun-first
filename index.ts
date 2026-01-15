@@ -15,6 +15,10 @@ const server = Bun.serve({
       throw new Error('Could not fetch the feed');
     }
 
+    if (url.pathname === '/greet') {
+      return new Response(Bun.file("./greetings.txt"));
+    }
+
     return new Response("Not Found", { status: 404 });
   },
   error (error) {
